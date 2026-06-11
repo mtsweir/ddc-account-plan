@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOS — Plans & Pricing</title>
+  <link rel="stylesheet" href="pricing.css">
+</head>
+<body>
+
+  <!-- SVG symbol defs — used by <use href="#..."> throughout -->
+  <svg width="0" height="0" style="display:none" aria-hidden="true">
+    <symbol id="icon-check" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="8.5" stroke="#22c55e" stroke-width="1.5"/>
+      <path d="M6.5 10.5l2.5 2.5 4.5-5" stroke="#22c55e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="8.5" stroke="#d1d5db" stroke-width="1.5"/>
+      <path d="M7 7l6 6M13 7l-6 6" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Sentinel: when this scrolls out of view the plan strip gets its shadow -->
+  <div id="scroll-sentinel" style="height:0;pointer-events:none" aria-hidden="true"></div>
+
+  <main class="pricing-page" id="pricing-page" data-billing="monthly">
+
+    <!-- ── Intro ──────────────────────────────────────── -->
+    <div class="pricing-intro">
+      <h2 class="pricing-heading">Choose a plan that<br>best supports your needs.</h2>
+
+      <div class="billing-toggle" role="group" aria-label="Billing period">
+        <label class="billing-option">
+          <input type="radio" name="billing" value="monthly" checked>
+          <span class="billing-option-label">Billed monthly</span>
+        </label>
+        <label class="billing-option">
+          <input type="radio" name="billing" value="yearly">
+          <span class="billing-option-label">Yearly&nbsp;– Save 20%</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ── Sticky Plan Strip ───────────────────────────── -->
+    <div class="plan-strip" id="plan-strip" role="row" aria-label="Plans">
+      <div class="plan-strip__spacer" aria-hidden="true"></div>
+
+      <div class="plan-card plan-card--free" role="columnheader">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">
+          <span class="price-monthly">$0</span>
+          <span class="price-yearly">$0</span>
+        </div>
+        <button class="plan-cta plan-cta--current" aria-label="Free plan — your current plan" aria-disabled="true">
+          Current Plan
+        </button>
+      </div>
+
+      <div class="plan-card plan-card--plus" role="columnheader">
+        <div class="plan-name">Plus</div>
+        <div class="plan-price">
+          <span class="price-monthly">$8.99<small>/mo</small></span>
+          <span class="price-yearly">$7.19<small>/mo</small></span>
+        </div>
+        <button class="plan-cta plan-cta--secondary" aria-label="Upgrade to Plus plan">Upgrade</button>
+      </div>
+
+      <div class="plan-card plan-card--pro plan-card--featured" role="columnheader">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">
+          <span class="price-monthly">$34.99<small>/mo</small></span>
+          <span class="price-yearly">$27.99<small>/mo</small></span>
+        </div>
+        <button class="plan-cta plan-cta--primary" aria-label="Upgrade to Pro plan">Upgrade</button>
+      </div>
+
+      <div class="plan-card plan-card--business" role="columnheader">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">
+          <span class="price-monthly">$250<small>/mo</small></span>
+          <span class="price-yearly">$200<small>/mo</small></span>
+        </div>
+        <button class="plan-cta plan-cta--secondary" aria-label="Upgrade to Business plan">Upgrade</button>
+      </div>
+    </div>
+
+    <!-- ── Pricing Grid ────────────────────────────────── -->
+    <div class="pricing-grid" role="region" aria-label="Plan feature comparison">
+
+      <!-- ─ Interactions Checker ─ -->
+      <div class="section-header" role="rowgroup" aria-label="Interactions Checker section">
+        Interactions Checker
+      </div>
+
+      <div class="feature-row" role="row">
+        <div class="feature-cell" role="rowheader">
+          <button class="feature-label has-info"
+                  popovertarget="pop-saved-lists"
+                  aria-details="pop-saved-lists">
+            Saved Lists
+          </button>
+          <div id="pop-saved-lists" popover="auto" class="feature-popover" role="tooltip">
+            Save medication lists to quickly recheck interactions. Lists are tied to your account and persist between sessions.
+          </div>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Free: 1">1</div>
+        <div class="plan-value" role="cell" aria-label="Plus: 4">4</div>
+        <div class="plan-value" role="cell" aria-label="Pro: 20">20</div>
+        <div class="plan-value" role="cell" aria-label="Business: 200">200</div>
+      </div>
+
+      <!-- ─ My Med List ─ -->
+      <div class="section-header" role="rowgroup" aria-label="My Med List section">
+        My Med List
+      </div>
+
+      <div class="feature-row" role="row">
+        <div class="feature-cell" role="rowheader">
+          <button class="feature-label has-info"
+                  popovertarget="pop-summary-report"
+                  aria-details="pop-summary-report">
+            Summary report
+          </button>
+          <div id="pop-summary-report" popover="auto" class="feature-popover" role="tooltip">
+            A complete health summary of all medications in your Med List — including interactions, warnings, and personalized recommendations.
+          </div>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Free: Not available">
+          <span class="val-none" aria-hidden="true">—</span>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Plus: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Pro: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Business: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+      </div>
+
+      <div class="feature-row" role="row">
+        <div class="feature-cell" role="rowheader">
+          <button class="feature-label has-info"
+                  popovertarget="pop-individual-profiles"
+                  aria-details="pop-individual-profiles">
+            Individual profiles
+          </button>
+          <div id="pop-individual-profiles" popover="auto" class="feature-popover" role="tooltip">
+            Create separate medication profiles for different family members or patients. Each profile has its own Med List and health history.
+          </div>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Free: 1">1</div>
+        <div class="plan-value" role="cell" aria-label="Plus: 5">5</div>
+        <div class="plan-value" role="cell" aria-label="Pro: 20">20</div>
+        <div class="plan-value" role="cell" aria-label="Business: 200">200</div>
+      </div>
+
+      <!-- ─ Pill Identifier ─ -->
+      <div class="section-header" role="rowgroup" aria-label="Pill Identifier section">
+        Pill Identifier
+      </div>
+
+      <div class="feature-row" role="row">
+        <div class="feature-cell" role="rowheader">
+          <button class="feature-label has-info"
+                  popovertarget="pop-pill-search"
+                  aria-details="pop-pill-search">
+            Search
+          </button>
+          <div id="pop-pill-search" popover="auto" class="feature-popover" role="tooltip">
+            Identify unknown pills by imprint, shape, and color. Your monthly search limit resets at the start of each billing period.
+          </div>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Free: 10 per month">10<small>/mo</small></div>
+        <div class="plan-value" role="cell" aria-label="Plus: 100 per month">100<small>/mo</small></div>
+        <div class="plan-value" role="cell" aria-label="Pro: Unlimited">Unlimited</div>
+        <div class="plan-value" role="cell" aria-label="Business: Unlimited">Unlimited</div>
+      </div>
+
+      <div class="feature-row" role="row">
+        <div class="feature-cell" role="rowheader">
+          <button class="feature-label has-info"
+                  popovertarget="pop-pro-info"
+                  aria-details="pop-pro-info">
+            Pro Information
+          </button>
+          <div id="pop-pro-info" popover="auto" class="feature-popover" role="tooltip">
+            Access detailed clinical data including NDC codes, manufacturer details, inactive ingredients, and full prescribing information.
+          </div>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Free: Not available">
+          <span class="val-none" aria-hidden="true">—</span>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Plus: Not available">
+          <span class="val-none" aria-hidden="true">—</span>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Pro: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Business: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+      </div>
+
+      <!-- ─ Other Features ─ -->
+      <div class="section-header" role="rowgroup" aria-label="Other features section">
+        Other Features
+      </div>
+
+      <div class="feature-row" role="row">
+        <div class="feature-cell" role="rowheader">
+          <button class="feature-label has-info"
+                  popovertarget="pop-ai-chat"
+                  aria-details="pop-ai-chat">
+            AI Chat messages
+          </button>
+          <div id="pop-ai-chat" popover="auto" class="feature-popover" role="tooltip">
+            Ask our AI health assistant about your medications, interactions, and wellness topics. Your limit resets each billing period.
+          </div>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Free: 10 per month">10<small>/mo</small></div>
+        <div class="plan-value" role="cell" aria-label="Plus: 50 per month">50<small>/mo</small></div>
+        <div class="plan-value" role="cell" aria-label="Pro: Unlimited">Unlimited</div>
+        <div class="plan-value" role="cell" aria-label="Business: Unlimited">Unlimited</div>
+      </div>
+
+      <div class="feature-row" role="row">
+        <div class="feature-cell" role="rowheader">
+          <button class="feature-label has-info"
+                  popovertarget="pop-health-profile"
+                  aria-details="pop-health-profile">
+            Med List Health Profile
+          </button>
+          <div id="pop-health-profile" popover="auto" class="feature-popover" role="tooltip">
+            A personalized health profile built from your medication history. Tracks changes over time and surfaces trend insights for you or your healthcare provider.
+          </div>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Free: Not available">
+          <span class="val-none" aria-hidden="true">—</span>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Plus: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Pro: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+        <div class="plan-value" role="cell" aria-label="Business: Included">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+        </div>
+      </div>
+
+    </div><!-- /.pricing-grid -->
+  </main>
+
+  <script>
+    // ── Billing toggle ──────────────────────────────────
+    const pricingPage = document.getElementById('pricing-page');
+    document.querySelectorAll('input[name="billing"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        pricingPage.dataset.billing = radio.value;
+      });
+    });
+
+    // ── Sticky shadow via IntersectionObserver ──────────
+    const sentinel  = document.getElementById('scroll-sentinel');
+    const planStrip = document.getElementById('plan-strip');
+    if (sentinel && planStrip && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        planStrip.classList.toggle('is-sticky', !entry.isIntersecting);
+      }).observe(sentinel);
+    }
+
+    // ── Popover positioning ─────────────────────────────
+    // The Popover API renders in the top layer (no layout parent), so we
+    // must position each popover via JS after it opens.
+    document.querySelectorAll('[popover]').forEach(popover => {
+      const triggerId = popover.id;
+      const trigger   = document.querySelector(`[popovertarget="${triggerId}"]`);
+      if (!trigger) return;
+
+      popover.addEventListener('toggle', event => {
+        if (event.newState !== 'open') return;
+
+        // Use rAF so the browser has laid out the popover before we read its size
+        requestAnimationFrame(() => {
+          const GAP  = 8;
+          const tRect = trigger.getBoundingClientRect();
+          const pRect = popover.getBoundingClientRect();
+          const vw    = window.innerWidth;
+          const vh    = window.innerHeight;
+
+          let top  = tRect.bottom + GAP;
+          let left = tRect.left;
+
+          // Prevent overflow off the right edge
+          if (left + pRect.width > vw - 16) {
+            left = Math.max(16, vw - pRect.width - 16);
+          }
+
+          // Flip above the trigger if not enough room below
+          if (top + pRect.height > vh - 16) {
+            const topAbove = tRect.top - pRect.height - GAP;
+            top = Math.max(8, topAbove);
+          }
+
+          popover.style.position = 'fixed';
+          popover.style.top      = `${top}px`;
+          popover.style.left     = `${left}px`;
+          popover.style.margin   = '0';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

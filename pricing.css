@@ -1,0 +1,411 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f9fafb;
+  color: #111827;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Page wrapper ─────────────────────────────────── */
+.pricing-page {
+  max-width: 1096px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ─── Intro ────────────────────────────────────────── */
+.pricing-intro {
+  padding: 52px 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pricing-heading {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+/* ─── Billing Toggle ───────────────────────────────── */
+.billing-toggle {
+  display: flex;
+  align-items: center;
+  background: #f0f0f0;
+  border-radius: 999px;
+  padding: 3px;
+  width: fit-content;
+  gap: 0;
+}
+
+.billing-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.billing-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.billing-option-label {
+  display: block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.billing-option input[type="radio"]:checked ~ .billing-option-label {
+  background: #fff;
+  color: #111;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.billing-option input[type="radio"]:focus-visible ~ .billing-option-label {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+/* Yearly price toggle via data attribute on root */
+.price-yearly { display: none; }
+[data-billing="yearly"] .price-yearly { display: inline; }
+[data-billing="yearly"] .price-monthly { display: none; }
+
+/* ─── Sticky Plan Strip ────────────────────────────── */
+.plan-strip {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px 12px 0 0;
+  transition: box-shadow 0.2s, border-radius 0.2s;
+  overflow: hidden;
+}
+
+.plan-strip.is-sticky {
+  border-radius: 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Empty spacer aligning with the feature-label column */
+.plan-strip__spacer { /* intentionally empty */ }
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 10px;
+  gap: 5px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.plan-card--featured {
+  background: #f0fdf4;
+}
+
+.plan-name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #111;
+}
+
+.plan-price {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #374151;
+  min-height: 1.5em;
+  line-height: 1.2;
+}
+
+.plan-price small {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.plan-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.plan-cta:hover:not([aria-disabled="true"]) { opacity: 0.82; }
+.plan-cta:active:not([aria-disabled="true"]) { transform: scale(0.97); }
+
+.plan-cta--primary   { background: #111; color: #fff; }
+.plan-cta--secondary { background: #efefef; color: #111; }
+.plan-cta--current   { background: #e7f3ea; color: #15803d; cursor: default; }
+
+/* ─── Pricing Grid ─────────────────────────────────── */
+.pricing-grid {
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Section header rows */
+.section-header {
+  padding: 22px 20px 10px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #111;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+}
+
+.section-header:first-child {
+  border-top: none;
+}
+
+/* Feature rows — each is its own grid */
+.feature-row {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  border-top: 1px solid #f3f4f6;
+  min-height: 52px;
+  align-items: stretch;
+}
+
+.feature-row:nth-of-type(odd) {
+  background: #fafafa;
+}
+
+/* Feature label cell */
+.feature-cell {
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* Feature label — the clickable trigger for popovers */
+.feature-label {
+  background: none;
+  border: none;
+  padding: 14px 0;
+  margin: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #374151;
+  text-align: left;
+  cursor: default;
+  display: inline;
+}
+
+.feature-label.has-info {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: #adb5bd;
+  text-underline-offset: 3px;
+}
+
+.feature-label.has-info:hover {
+  text-decoration-color: #6b7280;
+  color: #111;
+}
+
+.feature-label.has-info:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Plan value cells */
+.plan-value {
+  padding: 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #374151;
+  border-left: 1px solid #f3f4f6;
+}
+
+.plan-value small {
+  font-size: 0.6875rem;
+  color: #9ca3af;
+  margin-left: 1px;
+}
+
+/* Icon helpers */
+.val-none {
+  color: #d1d5db;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* ─── Native Popover ───────────────────────────────── */
+.feature-popover {
+  /* Override UA popover defaults */
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  inset: unset; /* we position via JS */
+
+  /* Popover box styles */
+  position: fixed;
+  z-index: 9999;
+  max-width: 280px;
+  width: max-content;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #374151;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  /* Animate in */
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+@starting-style {
+  .feature-popover:popover-open {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.feature-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-popover a {
+  color: #111;
+  text-decoration: underline;
+}
+
+/* ─── Responsive: Tablet (≤ 900px) ────────────────── */
+@media (max-width: 900px) {
+  .pricing-page { padding: 0 16px 64px; }
+  .pricing-heading { font-size: 1.375rem; }
+
+  .plan-card { padding: 14px 6px; }
+  .plan-name  { font-size: 0.8125rem; }
+  .plan-price { font-size: 0.9375rem; }
+  .plan-cta   { font-size: 0.75rem; padding: 5px 12px; }
+
+  .feature-cell { padding: 0 14px; }
+  .plan-value   { padding: 12px 6px; font-size: 0.8125rem; }
+}
+
+/* ─── Responsive: Mobile (≤ 640px) ────────────────── */
+@media (max-width: 640px) {
+  .pricing-page {
+    padding: 0 0 64px;
+    /* let the grid go edge-to-edge */
+  }
+
+  .pricing-intro {
+    padding: 36px 16px 24px;
+  }
+
+  .billing-option-label { padding: 6px 14px; font-size: 0.8125rem; }
+
+  /* Plan strip: drop label spacer, 4 equal plan columns */
+  .plan-strip {
+    grid-template-columns: repeat(4, 1fr);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .plan-strip__spacer { display: none; }
+
+  .plan-card {
+    padding: 10px 4px;
+    gap: 3px;
+    border-left: none;
+  }
+  .plan-card + .plan-card { border-left: 1px solid #e5e7eb; }
+
+  .plan-name  { font-size: 0.75rem; }
+  .plan-price { font-size: 0.8125rem; }
+  .plan-price small { display: none; }
+  .plan-cta   { font-size: 0.6875rem; padding: 4px 8px; margin-top: 2px; }
+
+  /* Pricing grid: border-radius reset */
+  .pricing-grid {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+
+  /* Section headers */
+  .section-header { padding: 18px 16px 8px; font-size: 0.875rem; }
+
+  /* Feature rows: stacked layout */
+  .feature-row {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    min-height: unset;
+  }
+
+  /* Feature label spans all 4 columns → becomes a mini-heading */
+  .feature-cell {
+    grid-column: 1 / -1;
+    padding: 10px 16px 4px;
+    background: #f5f5f5;
+    border-top: 1px solid #e5e7eb;
+    align-items: flex-start;
+  }
+
+  .feature-row:nth-of-type(odd) .feature-cell { background: #f2f3f5; }
+
+  .feature-label {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: #111;
+    padding: 0;
+  }
+
+  /* Plan value cells: 4 equal columns */
+  .plan-value {
+    padding: 10px 4px;
+    font-size: 0.8rem;
+    border-left: none;
+  }
+  .plan-value + .plan-value { border-left: 1px solid #f3f4f6; }
+
+  /* Popover: clamp width on small screens */
+  .feature-popover {
+    max-width: calc(100vw - 32px);
+  }
+}
